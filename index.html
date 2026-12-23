@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EXTREME MESSAGE BLASTER — Demo</title>
+<title>EXTREME MESSAGE BLASTER </title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0,#1c2458,transparent 40%),#070a13;color:#f4f6ff;font:15px/1.5 system-ui,Arial,sans-serif}
 .wrap{max-width:980px;margin:auto;padding:22px 15px 45px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;gap:11px;align-items:center}.logo{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#ff386b,#8b42ff);font-size:22px;font-weight:1000;box-shadow:0 8px 25px #a333ff55}h1{font-size:clamp(20px,4vw,30px);margin:0;font-weight:950;font-style:italic}.sub{font-size:12px;color:#aeb7d0}.demo{border:1px solid #e2a52d;color:#ffd36a;background:#3b2b0c;padding:6px 10px;border-radius:30px;font-size:11px;font-weight:900;letter-spacing:.5px}
@@ -15,12 +15,12 @@
 <section class="hero"><h2>MESSAGE <span>BLASTER</span></h2><p>Set a target name, choose a message, and watch the simulated activity feed.</p></section>
 <div class="grid">
 <section class="panel"><h3>⚙ CONTROL PANEL</h3>
-<div class="field"><label for="target">TARGET NAME / FRIEND</label><input id="target" maxlength="40" placeholder="বন্ধুর নাম লিখুন"></div>
+<div class="field"><label for="target">ENTER NUMBER / FRIEND</label><input id="target" maxlength="40" placeholder="ENTER NUMBER"></div>
 <div class="field"><label for="message">MESSAGE TEXT</label><textarea id="message">Hello! This is a fun message 😎</textarea></div>
 <div class="row"><div class="field"><label for="count">SIMULATED MESSAGES</label><select id="count"><option value="15">15 messages</option><option value="30" selected>30 messages</option><option value="50">50 messages</option><option value="100">100 messages</option></select></div><div class="field"><label for="speed">DISPLAY SPEED</label><select id="speed"><option value="700">Fast</option><option value="1100" selected>Normal</option><option value="1700">Slow</option></select></div></div>
 <button class="btn start" id="start">▶ START SIMULATION</button>
 <div class="row" style="margin-top:8px"><button class="btn stop" id="stop" disabled>■ STOP</button><button class="btn clear" id="clear">CLEAR LOG</button></div>
-<div class="notice">এটি একটি লোকাল সিমুলেশন। কোনো SMS, WhatsApp, Messenger বা অন্য কোনো অ্যাপে মেসেজ পাঠানো হয় না।</div>
+<div class="notice"></div>
 </section>
 <section class="panel"><h3>▣ LIVE ACTIVITY</h3><div class="status"><span class="dot" id="dot"></span><span id="status">Ready — waiting to start</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="stats"><span id="sent">0 / 30 simulated</span><span id="percent">0%</span></div><div class="log" id="log"><div class="entry"><span class="muted">[SYSTEM]</span> Simulator initialized...</div><div class="entry"><span class="muted">[SYSTEM]</span> Waiting for target name.</div></div></section>
 </div><div class="footer">SMS BOMBER</div></div>
