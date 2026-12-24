@@ -1,37 +1,229 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>POWERED BY: SHAKIB </title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMS MANAGER | POWERED BY SHAKIB</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0,#1c2458,transparent 40%),#070a13;color:#f4f6ff;font:15px/1.5 system-ui,Arial,sans-serif}
-.wrap{max-width:980px;margin:auto;padding:22px 15px 45px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;gap:11px;align-items:center}.logo{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#ff386b,#8b42ff);font-size:22px;font-weight:1000;box-shadow:0 8px 25px #a333ff55}h1{font-size:clamp(20px,4vw,30px);margin:0;font-weight:950;font-style:italic}.sub{font-size:12px;color:#aeb7d0}.demo{border:1px solid #e2a52d;color:#ffd36a;background:#3b2b0c;padding:6px 10px;border-radius:30px;font-size:11px;font-weight:900;letter-spacing:.5px}
-.hero{border:1px solid #303b5b;border-radius:18px;padding:22px;background:linear-gradient(110deg,#17112d,#111b35);margin-bottom:15px}.hero h2{font-size:clamp(23px,5vw,39px);margin:0;font-style:italic}.hero h2 span{color:#ff477e}.hero p{color:#b7c1d7;margin:7px 0 0}
-.grid{display:grid;grid-template-columns:340px 1fr;gap:14px}.panel{background:linear-gradient(160deg,#141b2d,#0e1422);border:1px solid #2c3852;border-radius:16px;padding:16px;box-shadow:0 15px 35px #0004}.panel h3{font-size:15px;margin:0 0 14px}.field{margin-bottom:13px}label{display:block;color:#c1cbe0;font-size:12px;margin-bottom:6px}input,textarea,select{width:100%;background:#080e1b;border:1px solid #34425e;border-radius:10px;padding:11px;color:white;font:inherit;outline:none}textarea{min-height:82px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:#9c74ff}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:0;border-radius:10px;padding:12px 14px;font-weight:900;cursor:pointer}.start{width:100%;background:linear-gradient(100deg,#ff356f,#a33cff);color:white;font-size:15px;box-shadow:0 7px 20px #a12cff33}.stop{background:#28354c;color:#fff;flex:1}.clear{background:#1a2940;color:#d7e2f7;flex:1}.status{display:flex;align-items:center;gap:8px;color:#b9c6dc;font-size:12px;margin:13px 0}.dot{width:9px;height:9px;border-radius:50%;background:#7b8497}.dot.running{background:#36e59b;box-shadow:0 0 12px #36e59b;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.35}}.progress{height:8px;border-radius:9px;background:#080d19;overflow:hidden;border:1px solid #293650}.bar{height:100%;width:0;background:linear-gradient(90deg,#ff3c78,#a84cff);transition:width .2s}.stats{display:flex;justify-content:space-between;color:#aebbd2;font-size:12px;margin:7px 0 14px}.log{height:275px;overflow:auto;background:#070c16;border:1px solid #293650;border-radius:11px;padding:10px;font:12px/1.65 ui-monospace,Consolas,monospace}.entry{padding:5px 0;border-bottom:1px solid #ffffff0c;color:#d5def0}.entry .ok{color:#56e6a7}.entry .wait{color:#ffd36a}.entry .muted{color:#8190aa}.notice{margin-top:12px;padding:10px 11px;background:#30250e;border:1px solid #70521c;border-radius:10px;color:#f7d995;font-size:11px}.footer{text-align:center;color:#73809a;font-size:11px;margin-top:16px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.head{align-items:flex-start}.demo{max-width:120px;text-align:center}.log{height:230px}}
-</style></head>
-<body><div class="wrap">
-<header class="head"><div class="brand"><div class="logo">⚡</div><div><h1>SMS BOMBER</h1><div class="sub"></div></div></div><span class="demo"></span></header>
-<section class="hero"><h2>POWERED BY:<span>SHAKIB</span></h2><p></p></section>
-<div class="grid">
-<section class="panel"><h3>⚙ CONTROL PANEL</h3>
-<div class="field"><label for="target">ENTER NUMBER / FRIEND</label><input id="target" maxlength="40" placeholder="ENTER NUMBER"></div>
-<div class="field"><label for="message">MESSAGE TEXT</label><textarea id="message">Hello! This is a fun message 😎</textarea></div>
-<div class="row"><div class="field"><label for="count">SIMULATED MESSAGES</label><select id="count"><option value="15">15 messages</option><option value="30" selected>30 messages</option><option value="60">60 messages</option><option value="100000">100000 messages</option></select></div><div class="field"><label for="speed">DISPLAY SPEED</label><select id="speed"><option value="700">Fast</option><option value="1100" selected>Normal</option><option value="1700">Slow</option></select></div></div>
-<button class="btn start" id="start">▶ START SIMULATION</button>
-<div class="row" style="margin-top:8px"><button class="btn stop" id="stop" disabled>■ STOP</button><button class="btn clear" id="clear">CLEAR LOG</button></div>
-<div class="notice"></div>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0,#1c2458,transparent 40%),#070a13;color:#f4f6ff;font:15px/1.5 system-ui,Arial,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:22px 15px 45px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;gap:11px;align-items:center}
+.logo{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#ff386b,#8b42ff);font-size:22px;font-weight:1000;box-shadow:0 8px 25px #a333ff55}
+h1{font-size:clamp(20px,4vw,30px);margin:0;font-weight:950;font-style:italic}
+.sub{font-size:12px;color:#aeb7d0}
+.hero{border:1px solid #303b5b;border-radius:18px;padding:22px;background:linear-gradient(110deg,#17112d,#111b35);margin-bottom:15px}
+.hero h2{font-size:clamp(23px,5vw,39px);margin:0;font-style:italic}
+.hero h2 span{color:#ff477e}
+.hero p{color:#b7c1d7;margin:7px 0 0}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:14px}
+.panel{background:linear-gradient(160deg,#141b2d,#0e1422);border:1px solid #2c3852;border-radius:16px;padding:16px;box-shadow:0 15px 35px #0004}
+.panel h3{font-size:15px;margin:0 0 14px}
+.field{margin-bottom:13px}
+label{display:block;color:#c1cbe0;font-size:12px;margin-bottom:6px}
+input,textarea,select{width:100%;background:#080e1b;border:1px solid #34425e;border-radius:10px;padding:11px;color:white;font:inherit;outline:none}
+textarea{min-height:82px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:#9c74ff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{border:0;border-radius:10px;padding:12px 14px;font-weight:900;cursor:pointer}
+.start{width:100%;background:linear-gradient(100deg,#ff356f,#a33cff);color:white;font-size:15px;box-shadow:0 7px 20px #a12cff33}
+.stop{background:#28354c;color:#fff;flex:1}
+.clear{background:#1a2940;color:#d7e2f7;flex:1}
+.status{display:flex;align-items:center;gap:8px;color:#b9c6dc;font-size:12px;margin:13px 0}
+.dot{width:9px;height:9px;border-radius:50%;background:#7b8497}
+.dot.running{background:#36e59b;box-shadow:0 0 12px #36e59b;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.progress{height:8px;border-radius:9px;background:#080d19;overflow:hidden;border:1px solid #293650}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ff3c78,#a84cff);transition:width .2s}
+.stats{display:flex;justify-content:space-between;color:#aebbd2;font-size:12px;margin:7px 0 14px}
+.log{height:275px;overflow:auto;background:#070c16;border:1px solid #293650;border-radius:11px;padding:10px;font:12px/1.65 ui-monospace,Consolas,monospace}
+.entry{padding:5px 0;border-bottom:1px solid #ffffff0c;color:#d5def0}
+.entry .ok{color:#56e6a7}
+.entry .wait{color:#ffd36a}
+.entry .muted{color:#8190aa}
+.notice{margin-top:12px;padding:10px 11px;background:#30250e;border:1px solid #70521c;border-radius:10px;color:#f7d995;font-size:11px}
+.footer{text-align:center;color:#73809a;font-size:11px;margin-top:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.head{align-items:flex-start}.log{height:230px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head">
+<div class="brand">
+<div class="logo">⚡</div>
+<div>
+<h1>SMS MANAGER</h1>
+<div class="sub">MESSAGE MANAGEMENT PANEL</div>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<h2>POWERED BY:<span> SHAKIB</span></h2>
+<p>SMS MANAGEMENT SYSTEM</p>
 </section>
-<section class="panel"><h3>▣ LIVE ACTIVITY</h3><div class="status"><span class="dot" id="dot"></span><span id="status">Ready — waiting to start</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="stats"><span id="sent">0 / 30 simulated</span><span id="percent">0%</span></div><div class="log" id="log"><div class="entry"><span class="muted">[SYSTEM]</span> Simulator initialized...</div><div class="entry"><span class="muted">[SYSTEM]</span> Waiting for target name.</div></div></section>
-</div><div class="footer">SMS BOMBER</div></div>
+
+<div class="grid">
+<section class="panel">
+<h3>⚙ CONTROL PANEL</h3>
+
+<div class="field">
+<label for="target">RECIPIENT NUMBER</label>
+<input id="target" maxlength="40" placeholder="ENTER NUMBER">
+</div>
+
+<div class="field">
+<label for="message">MESSAGE TEXT</label>
+<textarea id="message">Hello!</textarea>
+</div>
+
+<div class="row">
+<div class="field">
+<label for="count">MESSAGE COUNT</label>
+<select id="count">
+<option value="15">15 messages</option>
+<option value="30" selected>30 messages</option>
+<option value="60">60 messages</option>
+</select>
+</div>
+<div class="field">
+<label for="speed">PROCESSING SPEED</label>
+<select id="speed">
+<option value="700">Fast</option>
+<option value="1100" selected>Normal</option>
+<option value="1700">Slow</option>
+</select>
+</div>
+</div>
+
+<button class="btn start" id="start">▶ START</button>
+
+<div class="row" style="margin-top:8px">
+<button class="btn stop" id="stop" disabled>■ STOP</button>
+<button class="btn clear" id="clear">CLEAR LOG</button>
+</div>
+
+<div class="notice">
+Backend connection is required to send messages.
+</div>
+</section>
+
+<section class="panel">
+<h3>▣ LIVE ACTIVITY</h3>
+<div class="status">
+<span class="dot" id="dot"></span>
+<span id="status">Ready — waiting to start</span>
+</div>
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+<div class="stats">
+<span id="sent">0 / 30 processed</span>
+<span id="percent">0%</span>
+</div>
+<div class="log" id="log">
+<div class="entry">
+<span class="muted">[SYSTEM]</span>
+System initialized.
+</div>
+<div class="entry">
+<span class="muted">[SYSTEM]</span>
+Waiting for recipient.
+</div>
+</div>
+</section>
+</div>
+
+<div class="footer">SMS MANAGEMENT</div>
+</div>
+
 <script>
-const $=id=>document.getElementById(id);let timer=null,done=0,total=30;
-function add(text,cls='ok'){let d=document.createElement('div');d.className='entry';let tm=new Date().toLocaleTimeString();let a=document.createElement('span');a.className='muted';a.textContent='['+tm+'] ';let b=document.createElement('span');b.className=cls;b.textContent=text;d.append(a,b);$('log').append(d);$('log').scrollTop=$('log').scrollHeight}
-function setUI(running){$('dot').classList.toggle('running',running);$('start').disabled=running;$('stop').disabled=!running;$('status').textContent=running?'Simulation running...':'Simulation stopped / complete'}
-function tick(){if(done>=total){clearInterval(timer);timer=null;setUI(false);$('status').textContent='Simulation completed';add('Demo complete — no real messages were sent.','wait');return}
-done++;let who=$('target').value.trim()||'Demo target';add('Simulated message '+done+' → '+who+' · queued ✓');let pct=Math.round(done/total*100);$('bar').style.width=pct+'%';$('sent').textContent=done+' / '+total+' simulated';$('percent').textContent=pct+'%';if(done>=total){clearInterval(timer);timer=null;setUI(false);$('status').textContent='Simulation completed';add('All demo messages displayed. Nothing was actually sent.','wait')}}
-$('start').onclick=()=>{if(timer)return;total=+$('count').value;done=0;$('bar').style.width='0%';$('sent').textContent='0 / '+total+' simulated';$('percent').textContent='0%';$('log').innerHTML='';let who=$('target').value.trim()||'Demo target';add('Starting local simulation for '+who+'...','wait');add('Network sending disabled in this demo.','muted');setUI(true);timer=setInterval(tick,+$('speed').value)};
-$('stop').onclick=()=>{if(timer)clearInterval(timer);timer=null;setUI(false);add('Simulation stopped by user.','wait')};
-$('clear').onclick=()=>{$('log').innerHTML='';add('Activity log cleared.','muted')};
-</script><footer style="text-align:center;margin:22px 0 10px;color:#9aa4b2;font-weight:700;letter-spacing:1.5px;">POWERED BY NL SHAKIB</footer>
-</body></html>
+const $=id=>document.getElementById(id);
+let timer=null,done=0,total=30;
+
+function add(text,cls='ok'){
+let d=document.createElement('div');
+d.className='entry';
+let tm=new Date().toLocaleTimeString();
+let a=document.createElement('span');
+a.className='muted';
+a.textContent='['+tm+'] ';
+let b=document.createElement('span');
+b.className=cls;
+b.textContent=text;
+d.append(a,b);
+$('log').append(d);
+$('log').scrollTop=$('log').scrollHeight;
+}
+
+function setUI(running){
+$('dot').classList.toggle('running',running);
+$('start').disabled=running;
+$('stop').disabled=!running;
+$('status').textContent=running?'Processing...':'Processing stopped';
+}
+
+function tick(){
+if(done>=total){
+clearInterval(timer);
+timer=null;
+setUI(false);
+$('status').textContent='Processing completed';
+add('Processing completed. No messages were sent.','wait');
+return;
+}
+
+done++;
+add('Processing item '+done,'ok');
+
+let pct=Math.round(done/total*100);
+$('bar').style.width=pct+'%';
+$('sent').textContent=done+' / '+total+' processed';
+$('percent').textContent=pct+'%';
+
+if(done>=total){
+clearInterval(timer);
+timer=null;
+setUI(false);
+$('status').textContent='Processing completed';
+add('Processing finished. Backend connection required for delivery.','wait');
+}
+}
+
+$('start').onclick=()=>{
+if(timer)return;
+
+total=+$('count').value;
+done=0;
+
+$('bar').style.width='0%';
+$('sent').textContent='0 / '+total+' processed';
+$('percent').textContent='0%';
+$('log').innerHTML='';
+
+add('Starting local processing...','wait');
+add('Backend connection is not configured.','muted');
+
+setUI(true);
+timer=setInterval(tick,+$('speed').value);
+};
+
+$('stop').onclick=()=>{
+if(timer)clearInterval(timer);
+timer=null;
+setUI(false);
+add('Processing stopped by user.','wait');
+};
+
+$('clear').onclick=()=>{
+$('log').innerHTML='';
+add('Activity log cleared.','muted');
+};
+</script>
+
+<footer style="text-align:center;margin:22px 0 10px;color:#9aa4b2;font-weight:700;letter-spacing:1.5px;">
+POWERED BY NL SHAKIB
+</footer>
+</body>
+</html>
