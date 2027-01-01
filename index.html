@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>POWERED BY: SHAKIB</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0,#1c2458,transparent 40%),#070a13;color:#f4f6ff;font:15px/1.5 system-ui,Arial,sans-serif}
@@ -46,6 +47,7 @@ input:focus,textarea:focus,select:focus{border-color:#9c74ff}
 .entry .muted{color:#8190aa}
 .notice{margin-top:12px;padding:10px 11px;background:#30250e;border:1px solid #70521c;border-radius:10px;color:#f7d995;font-size:11px}
 .footer{text-align:center;color:#73809a;font-size:11px;margin-top:16px}
+
 @media(max-width:760px){
 .grid{grid-template-columns:1fr}
 .head{align-items:flex-start}
@@ -54,6 +56,7 @@ input:focus,textarea:focus,select:focus{border-color:#9c74ff}
 }
 </style>
 </head>
+
 <body>
 <div class="wrap">
 
@@ -80,7 +83,14 @@ input:focus,textarea:focus,select:focus{border-color:#9c74ff}
 
 <div class="field">
 <label for="target">ENTER NUMBER / FRIEND</label>
-<input id="target" maxlength="40" placeholder="ENTER NUMBER" enterkeyhint="done">
+<input
+id="target"
+maxlength="40"
+placeholder="ENTER NUMBER"
+enterkeyhint="done"
+inputmode="text"
+autocomplete="off"
+>
 </div>
 
 <div class="field">
@@ -151,13 +161,34 @@ input:focus,textarea:focus,select:focus{border-color:#9c74ff}
 const $=id=>document.getElementById(id);
 let timer=null,done=0,total=30;
 
-// MOBILE KEYBOARD FIX
-$('target').addEventListener('keydown',function(e){
-if(e.key==='Enter'){
+// MOBILE KEYBOARD ENTER / DONE FIX
+const targetInput=$('target');
+
+function closeMobileKeyboard(e){
+if(e.key==='Enter'||e.keyCode===13){
 e.preventDefault();
-this.blur();
+e.stopPropagation();
+targetInput.blur();
+}
+}
+
+targetInput.addEventListener('keydown',closeMobileKeyboard);
+targetInput.addEventListener('keyup',closeMobileKeyboard);
+
+// Handle form-style submission from mobile keyboards
+targetInput.addEventListener('keypress',function(e){
+if(e.key==='Enter'||e.keyCode===13){
+e.preventDefault();
+targetInput.blur();
 }
 });
+
+// When the user taps elsewhere, release input focus
+document.addEventListener('touchstart',function(e){
+if(e.target!==targetInput && document.activeElement===targetInput){
+targetInput.blur();
+}
+},{passive:true});
 
 function add(text,cls='ok'){
 let d=document.createElement('div');
